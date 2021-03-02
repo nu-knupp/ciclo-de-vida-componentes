@@ -1,5 +1,5 @@
 import React, { Component } from "react";
-import "./estilo.css";
+import "./style.css";
 class FormularioCadastro extends Component {
 
   constructor(props){
