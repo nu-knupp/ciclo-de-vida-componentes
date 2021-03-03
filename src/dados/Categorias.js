@@ -1,20 +1,26 @@
-export default class Categorias {
-    constructor() {
+export default class Categorias{
+    constructor(){
         this.categorias = [];
         this._inscritos = [];
     }
 
-    inscrever(func) {
+    inscrever(func){
         this._inscritos.push(func);
     }
-    
-    notificar() {
-        this._inscritos.forEach(func => {
-            func(this.categorias);
-        });
+
+    desinscrever(func){
+        console.log(this._inscritos.length)
+        this._inscritos = this._inscritos.filter(f => f !== func);
+        console.log(this._inscritos.length)
     }
 
-    adicionarCategoria(novaCategoria) {
-        this.categorias.push(novaCategoria);
+    notificar(){
+        this._inscritos.forEach(func =>{
+            func(this.categorias);
+        } );
+    }
+    adicionarCategoria(novaCaegoria){
+        this.categorias.push(novaCaegoria);
+        this.notificar();
     }
 }
